@@ -10,290 +10,107 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0f17;
-      --bg-elev: #111827;
-      --card: #161f30;
-      --card-hover: #1d283d;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #263248;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --ok: #22c55e;
+      --bg: #0b0f17; --bg-elev: #111827; --card: #161f30; --card-hover: #1d283d;
+      --text: #f1f5f9; --muted: #94a3b8; --border: #263248; --accent: #38bdf8;
+      --accent-hover: #0ea5e9; --accent-soft: rgba(56, 189, 248, 0.12); --ok: #22c55e;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
     [data-theme="light"] {
-      --bg: #f8fafc;
-      --bg-elev: #ffffff;
-      --card: #ffffff;
-      --card-hover: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #0284c7;
-      --accent-hover: #0369a1;
-      --accent-soft: rgba(2, 132, 199, 0.1);
-      --ok: #16a34a;
+      --bg: #f8fafc; --bg-elev: #ffffff; --card: #ffffff; --card-hover: #f1f5f9;
+      --text: #0f172a; --muted: #475569; --border: #e2e8f0; --accent: #0284c7;
+      --accent-hover: #0369a1; --accent-soft: rgba(2, 132, 199, 0.1); --ok: #16a34a;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      margin: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh;
+      display: flex; flex-direction: column;
     }
     code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
-
-    /* Top Navbar */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--bg-elev);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 20; background: var(--bg-elev);
+      border-bottom: 1px solid var(--border); backdrop-filter: blur(10px);
     }
     .nav-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; }
     .logo-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 30px; height: 30px; border-radius: 8px;
       background: linear-gradient(135deg, var(--accent), #6366f1);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.9rem;
+      display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 0.9rem;
     }
     .badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; padding: 2px 8px;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+      border: 1px solid var(--border); font-weight: 600;
     }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-
-    /* Layout */
-    .container {
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 28px 20px 48px;
-      flex: 1;
-    }
-    .hero {
-      margin-bottom: 24px;
-    }
-    .hero h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      letter-spacing: -0.03em;
-    }
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-    @media (max-width: 820px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
-
-    /* Sidebar Navigation */
+    .container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 20px 48px; flex: 1; }
+    .hero { margin-bottom: 24px; }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .hero p { margin: 0; color: var(--muted); }
+    .workspace { display: grid; grid-template-columns: 240px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 820px) { .workspace { grid-template-columns: 1fr; } }
     .sidebar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px;
     }
     .nav-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+      text-align: left; background: transparent; border: 1px solid transparent;
+      color: var(--muted); padding: 10px 12px; border-radius: 10px; font-size: 0.92rem;
+      font-weight: 500; cursor: pointer;
     }
     .nav-btn:hover { background: var(--card-hover); color: var(--text); }
     .nav-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(56, 189, 248, 0.25);
-      font-weight: 600;
+      background: var(--accent-soft); color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.25); font-weight: 600;
     }
-
-    /* Panels */
     .panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+      display: none; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; box-shadow: var(--shadow);
     }
     .panel.active { display: block; }
     .panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
     }
-    .panel-head h2 { margin: 0 0 4px; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .panel-head h2 { margin: 0 0 4px; font-size: 1.25rem; }
     .panel-head p { margin: 0; color: var(--muted); font-size: 0.88rem; }
-
-    /* Controls */
     .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     input, select, textarea {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.15s;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 14px; font-size: 0.95rem; outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     input, textarea { flex: 1; min-width: 180px; }
-    textarea { width: 100%; min-height: 150px; resize: vertical; font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; }
-
+    textarea { width: 100%; min-height: 150px; resize: vertical; font-family: 'JetBrains Mono', monospace; }
     button.btn {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 15px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 15px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
     }
-    button.btn:hover { border-color: var(--accent); color: var(--accent); }
-    button.btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
-    }
-    button.btn-primary:hover { background: var(--accent-hover); color: #ffffff; }
-
+    button.btn-primary { background: var(--accent); color: #fff; border: none; }
     .result-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-top: 12px;
-      word-break: break-all;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; margin-top: 12px; word-break: break-all;
     }
-
-    /* Calculator Keypad */
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 14px;
-    }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
     .key {
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 1rem; font-weight: 600; cursor: pointer;
     }
-    .key:hover { background: var(--card-hover); }
     .key.op { color: var(--accent); }
     .key.eq { background: var(--accent); color: #fff; border: none; }
-
-    /* Dropzone & QR */
     .dropzone {
-      border: 2px dashed var(--border);
-      border-radius: 14px;
-      padding: 28px 20px;
-      text-align: center;
-      background: var(--bg);
-      cursor: pointer;
-      transition: border-color 0.15s;
+      border: 2px dashed var(--border); border-radius: 14px; padding: 28px 20px;
+      text-align: center; background: var(--bg); cursor: pointer;
     }
-    .dropzone:hover, .dropzone.drag { border-color: var(--accent); }
-    .share-flex {
-      display: flex;
-      gap: 20px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-    #qrBox {
-      padding: 12px;
-      background: #ffffff;
-      border-radius: 12px;
-      display: inline-block;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
-    }
+    .share-flex { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+    #qrBox { padding: 12px; background: #fff; border-radius: 12px; display: inline-block; }
     #qrBox:empty { display: none; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 18px 20px;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-    .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    footer { border-top: 1px solid var(--border); padding: 18px 20px; color: var(--muted); font-size: 0.84rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
   </style>
 </head>
 <body>
@@ -302,11 +119,9 @@
       <div class="brand">
         <div class="logo-mark">W</div>
         <span>Webtools Hub</span>
-        <span class="badge" id="appVersion">v0.2.0</span>
+        <span class="badge" id="appVersion">v0.2.1</span>
       </div>
-      <div class="nav-actions">
-        <button class="btn" id="themeBtn" onclick="toggleTheme()">Light Mode</button>
-      </div>
+      <button class="btn" id="themeBtn" onclick="toggleTheme()">Light Mode</button>
     </div>
   </header>
 
@@ -325,13 +140,9 @@
       </aside>
 
       <div>
-        <!-- 01 Calculator -->
         <section id="calc" class="panel active">
           <div class="panel-head">
-            <div>
-              <h2>Expression Calculator</h2>
-              <p>Type an expression or use the keypad. Press Enter to evaluate.</p>
-            </div>
+            <div><h2>Expression Calculator</h2><p>Type an expression or use the keypad.</p></div>
             <button class="btn" onclick="clearCalc()">Clear</button>
           </div>
           <div class="row">
@@ -340,92 +151,48 @@
           </div>
           <div class="result-box mono" id="calcOut">Result: 0</div>
           <div class="calc-grid">
-            <button class="key" onclick="appendExpr('7')">7</button>
-            <button class="key" onclick="appendExpr('8')">8</button>
-            <button class="key" onclick="appendExpr('9')">9</button>
-            <button class="key op" onclick="appendExpr('/')">÷</button>
-            <button class="key" onclick="appendExpr('4')">4</button>
-            <button class="key" onclick="appendExpr('5')">5</button>
-            <button class="key" onclick="appendExpr('6')">6</button>
-            <button class="key op" onclick="appendExpr('*')">×</button>
-            <button class="key" onclick="appendExpr('1')">1</button>
-            <button class="key" onclick="appendExpr('2')">2</button>
-            <button class="key" onclick="appendExpr('3')">3</button>
-            <button class="key op" onclick="appendExpr('-')">−</button>
-            <button class="key" onclick="appendExpr('0')">0</button>
-            <button class="key" onclick="appendExpr('.')">.</button>
-            <button class="key eq" onclick="runCalc()">=</button>
-            <button class="key op" onclick="appendExpr('+')">+</button>
+            <button class="key" onclick="appendExpr('7')">7</button><button class="key" onclick="appendExpr('8')">8</button>
+            <button class="key" onclick="appendExpr('9')">9</button><button class="key op" onclick="appendExpr('/')">÷</button>
+            <button class="key" onclick="appendExpr('4')">4</button><button class="key" onclick="appendExpr('5')">5</button>
+            <button class="key" onclick="appendExpr('6')">6</button><button class="key op" onclick="appendExpr('*')">×</button>
+            <button class="key" onclick="appendExpr('1')">1</button><button class="key" onclick="appendExpr('2')">2</button>
+            <button class="key" onclick="appendExpr('3')">3</button><button class="key op" onclick="appendExpr('-')">−</button>
+            <button class="key" onclick="appendExpr('0')">0</button><button class="key" onclick="appendExpr('.')">.</button>
+            <button class="key eq" onclick="runCalc()">=</button><button class="key op" onclick="appendExpr('+')">+</button>
           </div>
         </section>
 
-        <!-- 02 Unit Converter -->
         <section id="conv" class="panel">
-          <div class="panel-head">
-            <div>
-              <h2>Unit Converter</h2>
-              <p>Instant conversion across distance, temperature, weight, volume, and data.</p>
-            </div>
-          </div>
+          <div class="panel-head"><div><h2>Unit Converter</h2><p>Instant conversion across common units.</p></div></div>
           <div class="row">
             <input id="val" type="number" step="any" value="100" oninput="runConv()" />
             <select id="mode" onchange="runConv()">
-              <optgroup label="Distance">
-                <option value="km2mi">Kilometers → Miles</option>
-                <option value="mi2km">Miles → Kilometers</option>
-                <option value="m2ft">Meters → Feet</option>
-                <option value="ft2m">Feet → Meters</option>
-              </optgroup>
-              <optgroup label="Temperature">
-                <option value="c2f">Celsius (°C) → Fahrenheit (°F)</option>
-                <option value="f2c">Fahrenheit (°F) → Celsius (°C)</option>
-              </optgroup>
-              <optgroup label="Weight & Volume">
-                <option value="kg2lb">Kilograms → Pounds</option>
-                <option value="lb2kg">Pounds → Kilograms</option>
-                <option value="l2gal">Liters → US Gallons</option>
-                <option value="gal2l">US Gallons → Liters</option>
-              </optgroup>
-              <optgroup label="Digital Storage">
-                <option value="mb2gb">Megabytes (MB) → Gigabytes (GB)</option>
-                <option value="gb2mb">Gigabytes (GB) → Megabytes (MB)</option>
-              </optgroup>
+              <option value="km2mi">Kilometers → Miles</option><option value="mi2km">Miles → Kilometers</option>
+              <option value="c2f">Celsius → Fahrenheit</option><option value="f2c">Fahrenheit → Celsius</option>
+              <option value="kg2lb">Kilograms → Pounds</option><option value="lb2kg">Pounds → Kilograms</option>
             </select>
           </div>
           <div class="result-box mono" id="convOut">100 km = 62.1371 mi</div>
         </section>
 
-        <!-- 03 Link & QR File Share -->
         <section id="share" class="panel">
           <div class="panel-head">
-            <div>
-              <h2>Single-Link & QR File Share</h2>
-              <p>Direct browser-to-browser transfer via WebRTC. No file size limits or cloud uploads.</p>
-            </div>
+            <div><h2>Single-Link & QR File Share</h2><p>Direct WebRTC transfer. Keep this tab open until downloaded.</p></div>
           </div>
           <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
             <strong>Click to choose a file</strong> or drag & drop here
-            <div style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Keep this tab open until the receiver finishes downloading</div>
             <input id="fileInput" type="file" hidden onchange="createShareLink()" />
           </div>
           <div class="result-box" id="shareOut">Waiting for file selection...</div>
           <div class="share-flex">
             <div id="qrBox"></div>
-            <div id="qrActions" style="display:none;">
-              <button class="btn" onclick="downloadQR()">Download QR PNG</button>
-            </div>
+            <div id="qrActions" style="display:none;"><button class="btn" onclick="downloadQR()">Download QR PNG</button></div>
           </div>
         </section>
 
-        <!-- 04 JSON & Text Utilities -->
         <section id="text" class="panel">
-          <div class="panel-head">
-            <div>
-              <h2>JSON & Text Formatter</h2>
-              <p>Format JSON, minify payloads, or encode/decode Base64 locally.</p>
-            </div>
-          </div>
-          <textarea id="textIn" placeholder='Paste JSON or text here...' oninput="updateStats()"></textarea>
+          <div class="panel-head"><div><h2>JSON & Text Formatter</h2><p>Format JSON or encode/decode Base64 locally.</p></div></div>
+          <textarea id="textIn" placeholder="Paste JSON or text here..." oninput="updateStats()"></textarea>
           <div class="row" style="margin-top:10px;">
             <button class="btn btn-primary" onclick="formatJson(2)">Format JSON</button>
             <button class="btn" onclick="formatJson(0)">Minify JSON</button>
@@ -441,14 +208,27 @@
   <footer>
     <div class="footer-inner">
       <span>Webtools Hub • Client-Side Utility Suite</span>
-      <span class="mono">Release v0.2.0 • Hosted on Cloudflare</span>
+      <span class="mono">Release v0.2.1 • Hosted on Cloudflare</span>
     </div>
   </footer>
 
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script>
-    // Navigation
+    const RTC_CONFIG = {
+      iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' }
+      ]
+    };
+    function wirePeerDiagnostics(p, role, outEl) {
+      p.on('error', err => {
+        outEl.innerHTML = `<div style="color:#f87171;font-weight:600;">${role} error: ${err.type || err.message || err}</div>`;
+      });
+      p.on('disconnected', () => {
+        outEl.innerHTML += `<div style="color:#fbbf24;margin-top:6px;">${role} lost signaling connection.</div>`;
+      });
+    }
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -457,131 +237,74 @@
         document.getElementById(btn.dataset.tab).classList.add('active');
       });
     });
-
-    // Theme toggle
     function toggleTheme() {
       const root = document.documentElement;
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       document.getElementById('themeBtn').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
     }
-
-    // Calculator
-    function appendExpr(ch) {
-      const el = document.getElementById('expr');
-      el.value += ch;
-      el.focus();
-    }
-    function clearCalc() {
-      document.getElementById('expr').value = '';
-      document.getElementById('calcOut').textContent = 'Result: 0';
-    }
+    function appendExpr(ch) { const el = document.getElementById('expr'); el.value += ch; el.focus(); }
+    function clearCalc() { document.getElementById('expr').value = ''; document.getElementById('calcOut').textContent = 'Result: 0'; }
     function runCalc() {
       const raw = document.getElementById('expr').value.trim();
-      if (!raw) return;
-      if (!/^[0-9+\-*/().%\s]+$/.test(raw)) {
-        document.getElementById('calcOut').textContent = 'Error: Only numbers and + - * / ( ) % allowed.';
-        return;
-      }
-      try {
-        const res = Function('"use strict"; return (' + raw + ')')();
-        document.getElementById('calcOut').textContent = `${raw} = ${res}`;
-      } catch {
-        document.getElementById('calcOut').textContent = 'Error: Invalid math expression.';
-      }
+      if (!raw || !/^[0-9+\-*/().%\s]+$/.test(raw)) return;
+      try { document.getElementById('calcOut').textContent = `${raw} = ${Function('"use strict"; return (' + raw + ')')()}`; }
+      catch { document.getElementById('calcOut').textContent = 'Error: Invalid math expression.'; }
     }
-
-    // Unit Converter
     function runConv() {
       const v = parseFloat(document.getElementById('val').value);
       const m = document.getElementById('mode').value;
-      if (Number.isNaN(v)) { document.getElementById('convOut').textContent = 'Enter a number'; return; }
+      if (Number.isNaN(v)) return;
       const map = {
-        km2mi: [v * 0.621371, 'km', 'mi'],
-        mi2km: [v / 0.621371, 'mi', 'km'],
-        m2ft: [v * 3.28084, 'm', 'ft'],
-        ft2m: [v / 3.28084, 'ft', 'm'],
-        c2f: [(v * 9) / 5 + 32, '°C', '°F'],
-        f2c: [((v - 32) * 5) / 9, '°F', '°C'],
-        kg2lb: [v * 2.20462, 'kg', 'lb'],
-        lb2kg: [v / 2.20462, 'lb', 'kg'],
-        l2gal: [v * 0.264172, 'L', 'gal'],
-        gal2l: [v / 0.264172, 'gal', 'L'],
-        mb2gb: [v / 1024, 'MB', 'GB'],
-        gb2mb: [v * 1024, 'GB', 'MB'],
+        km2mi: [v * 0.621371, 'km', 'mi'], mi2km: [v / 0.621371, 'mi', 'km'],
+        c2f: [(v * 9) / 5 + 32, '°C', '°F'], f2c: [((v - 32) * 5) / 9, '°F', '°C'],
+        kg2lb: [v * 2.20462, 'kg', 'lb'], lb2kg: [v / 2.20462, 'lb', 'kg']
       };
-      const [ans, fromU, toU] = map[m];
-      document.getElementById('convOut').textContent = `${v} ${fromU} = ${ans.toFixed(4)} ${toU}`;
+      const [ans, f, t] = map[m];
+      document.getElementById('convOut').textContent = `${v} ${f} = ${ans.toFixed(4)} ${t}`;
     }
-
-    // Drag & Drop + P2P Link & QR Share
     const dz = document.getElementById('dropzone');
-    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
-    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('dragover', e => { e.preventDefault(); });
     dz.addEventListener('drop', e => {
       e.preventDefault();
-      dz.classList.remove('drag');
-      if (e.dataTransfer.files.length) {
-        document.getElementById('fileInput').files = e.dataTransfer.files;
-        createShareLink();
-      }
+      if (e.dataTransfer.files.length) { document.getElementById('fileInput').files = e.dataTransfer.files; createShareLink(); }
     });
-
     let peer;
     function formatBytes(b) {
       if (b < 1024) return b + ' B';
       if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
       return (b / 1048576).toFixed(2) + ' MB';
     }
-
     function createShareLink() {
       const file = document.getElementById('fileInput').files[0];
       const out = document.getElementById('shareOut');
       const qrBox = document.getElementById('qrBox');
       const qrActions = document.getElementById('qrActions');
       if (!file) return;
-
       if (peer) { try { peer.destroy(); } catch {} }
       out.textContent = 'Generating peer link & QR code...';
-      qrBox.innerHTML = '';
-      qrActions.style.display = 'none';
-
+      qrBox.innerHTML = ''; qrActions.style.display = 'none';
       const roomId = 'wt-' + Math.random().toString(36).slice(2, 9);
-      peer = new Peer(roomId);
+      peer = new Peer(roomId, { config: RTC_CONFIG });
+      wirePeerDiagnostics(peer, 'Sender', out);
       peer.on('open', id => {
         const url = `${location.origin}${location.pathname}?room=${id}`;
-        out.innerHTML = `
-          <div><strong>${file.name}</strong> (${formatBytes(file.size)}) — Ready to share</div>
+        out.innerHTML = `<div><strong>${file.name}</strong> (${formatBytes(file.size)})</div>
           <div class="row" style="margin-top:10px;margin-bottom:0;">
             <input id="shareUrlInput" class="mono" value="${url}" readonly />
-            <button class="btn btn-primary" type="button" onclick="copyShareUrl()">Copy Link</button>
-          </div>
-        `;
-        new QRCode(qrBox, {
-          text: url,
-          width: 176,
-          height: 176,
-          colorDark: '#0b0f17',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
+            <button class="btn btn-primary" type="button" onclick="navigator.clipboard.writeText(document.getElementById('shareUrlInput').value)">Copy Link</button>
+          </div>`;
+        new QRCode(qrBox, { text: url, width: 176, height: 176, colorDark: '#0b0f17', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
         qrActions.style.display = 'block';
       });
       peer.on('connection', conn => {
         conn.on('open', async () => {
           const buf = await file.arrayBuffer();
           conn.send({ name: file.name, type: file.type, data: buf });
-          out.innerHTML += `<div style="margin-top:8px;color:var(--ok);font-weight:600;">✓ Sent "${file.name}" to connected device.</div>`;
+          out.innerHTML += `<div style="margin-top:8px;color:var(--ok);font-weight:600;">✓ Sent "${file.name}".</div>`;
         });
       });
     }
-
-    function copyShareUrl() {
-      const input = document.getElementById('shareUrlInput');
-      if (!input) return;
-      navigator.clipboard.writeText(input.value);
-    }
-
     function downloadQR() {
       const canvas = document.querySelector('#qrBox canvas');
       if (!canvas) return;
@@ -590,31 +313,27 @@
       a.download = 'webtools-share-qr.png';
       a.click();
     }
-
-    // Receiver mode when opened via ?room=
     const room = new URLSearchParams(location.search).get('room');
     if (room) {
       document.querySelector('[data-tab="share"]').click();
       const out = document.getElementById('shareOut');
       out.textContent = 'Connecting to sender device...';
-      peer = new Peer();
+      peer = new Peer({ config: RTC_CONFIG });
+      wirePeerDiagnostics(peer, 'Receiver', out);
       peer.on('open', () => {
-        const conn = peer.connect(room);
+        const conn = peer.connect(room, { reliable: true });
+        conn.on('open', () => { out.textContent = 'Connected to sender. Waiting for file...'; });
+        conn.on('error', err => { out.innerHTML = `<span style="color:#f87171;">Connection failed: ${err}</span>`; });
         conn.on('data', ({ name, type, data }) => {
           const blob = new Blob([data], { type: type || 'application/octet-stream' });
           const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = name;
-          a.className = 'btn btn-primary';
-          a.style.display = 'inline-block';
-          a.textContent = `Download ${name}`;
+          a.href = URL.createObjectURL(blob); a.download = name; a.className = 'btn btn-primary';
+          a.style.display = 'inline-block'; a.textContent = `Download ${name}`;
           out.innerHTML = `<div style="margin-bottom:8px;">File received: <strong>${name}</strong></div>`;
           out.appendChild(a);
         });
       });
     }
-
-    // JSON & Text Tools
     function updateStats() {
       const t = document.getElementById('textIn').value;
       const words = t.trim() ? t.trim().split(/\s+/).length : 0;
@@ -622,26 +341,14 @@
     }
     function formatJson(spaces) {
       const el = document.getElementById('textIn');
-      try {
-        el.value = JSON.stringify(JSON.parse(el.value), null, spaces);
-        updateStats();
-      } catch (e) {
-        document.getElementById('textStats').textContent = 'Invalid JSON: ' + e.message;
-      }
+      try { el.value = JSON.stringify(JSON.parse(el.value), null, spaces); updateStats(); }
+      catch (e) { document.getElementById('textStats').textContent = 'Invalid JSON: ' + e.message; }
     }
-    function b64Encode() {
-      const el = document.getElementById('textIn');
-      el.value = btoa(unescape(encodeURIComponent(el.value)));
-      updateStats();
-    }
+    function b64Encode() { const el = document.getElementById('textIn'); el.value = btoa(unescape(encodeURIComponent(el.value))); updateStats(); }
     function b64Decode() {
       const el = document.getElementById('textIn');
-      try {
-        el.value = decodeURIComponent(escape(atob(el.value.trim())));
-        updateStats();
-      } catch {
-        document.getElementById('textStats').textContent = 'Invalid Base64 string.';
-      }
+      try { el.value = decodeURIComponent(escape(atob(el.value.trim()))); updateStats(); }
+      catch { document.getElementById('textStats').textContent = 'Invalid Base64 string.'; }
     }
   </script>
 </body>

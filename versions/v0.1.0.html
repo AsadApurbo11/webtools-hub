@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webtools Hub</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    p.sub { margin: 0 0 20px; color: var(--muted); font-size: 0.95rem; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+    .tab.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .panel.active { display: block; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    input, select, button { background: #0f172a; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.95rem; }
+    input { flex: 1; min-width: 180px; }
+    button { cursor: pointer; }
+    button.primary { background: var(--accent); color: #0f172a; border: none; font-weight: 700; }
+    .out { margin-top: 12px; padding: 12px; background: #0f172a; border-radius: 8px; border: 1px solid var(--border); word-break: break-all; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    #qrBox { margin-top: 14px; display: inline-block; padding: 12px; background: #ffffff; border-radius: 10px; }
+    #qrBox:empty { display: none; }
+    .link-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Webtools Hub</h1>
+    <p class="sub">Personal browser-first tools hosted free on Cloudflare.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="calc">Calculator</button>
+      <button class="tab" data-tab="conv">Unit Converter</button>
+      <button class="tab" data-tab="share">Link & QR File Share</button>
+    </div>
+
+    <section id="calc" class="panel active">
+      <div class="row">
+        <input id="expr" placeholder="e.g. (120 * 0.85) + 45 / 3" />
+        <button class="primary" onclick="runCalc()">Calculate</button>
+      </div>
+      <div class="out" id="calcOut">Result: —</div>
+    </section>
+
+    <section id="conv" class="panel">
+      <div class="row">
+        <input id="val" type="number" step="any" value="100" />
+        <select id="mode">
+          <option value="km2mi">km → miles</option>
+          <option value="mi2km">miles → km</option>
+          <option value="c2f">°C → °F</option>
+          <option value="f2c">°F → °C</option>
+          <option value="kg2lb">kg → lb</option>
+          <option value="lb2kg">lb → kg</option>
+        </select>
+        <button class="primary" onclick="runConv()">Convert</button>
+      </div>
+      <div class="out" id="convOut">Result: —</div>
+    </section>
+
+    <section id="share" class="panel">
+      <p class="muted">Pick a file to auto-generate a direct peer-to-peer link and QR code (keep this tab open until downloaded).</p>
+      <div class="row">
+        <input id="fileInput" type="file" onchange="createShareLink()" />
+        <button class="primary" onclick="createShareLink()">Regenerate</button>
+      </div>
+      <div class="out" id="shareOut">Select a file to generate a share link and QR code.</div>
+      <div id="qrBox"></div>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function runCalc() {
+      const raw = document.getElementById('expr').value.trim();
+      if (!/^[0-9+\-*/().%\s]+$/.test(raw)) {
+        document.getElementById('calcOut').textContent = 'Only numbers and + - * / ( ) % allowed.';
+        return;
+      }
+      try {
+        const res = Function('"use strict"; return (' + raw + ')')();
+        document.getElementById('calcOut').textContent = 'Result: ' + res;
+      } catch {
+        document.getElementById('calcOut').textContent = 'Invalid expression.';
+      }
+    }
+
+    function runConv() {
+      const v = parseFloat(document.getElementById('val').value);
+      const m = document.getElementById('mode').value;
+      if (Number.isNaN(v)) return;
+      const map = {
+        km2mi: [v * 0.621371, 'mi'],
+        mi2km: [v / 0.621371, 'km'],
+        c2f: [(v * 9) / 5 + 32, '°F'],
+        f2c: [((v - 32) * 5) / 9, '°C'],
+        kg2lb: [v * 2.20462, 'lb'],
+        lb2kg: [v / 2.20462, 'kg'],
+      };
+      const [ans, unit] = map[m];
+      document.getElementById('convOut').textContent = `Result: ${ans.toFixed(4)} ${unit}`;
+    }
+
+    let peer;
+    function createShareLink() {
+      const file = document.getElementById('fileInput').files[0];
+      const out = document.getElementById('shareOut');
+      const qrBox = document.getElementById('qrBox');
+      if (!file) {
+        out.textContent = 'Pick a file first.';
+        qrBox.innerHTML = '';
+        return;
+      }
+      if (peer) { try { peer.destroy(); } catch {} }
+      out.textContent = 'Generating link & QR code...';
+      qrBox.innerHTML = '';
+
+      const roomId = 'wt-' + Math.random().toString(36).slice(2, 9);
+      peer = new Peer(roomId);
+      peer.on('open', id => {
+        const url = `${location.origin}${location.pathname}?room=${id}`;
+        out.innerHTML = `
+          <div>Ready to share <b>${file.name}</b> (keep this tab open):</div>
+          <div class="link-bar">
+            <input id="shareUrlInput" value="${url}" readonly />
+            <button type="button" onclick="copyShareUrl()">Copy Link</button>
+          </div>
+        `;
+        new QRCode(qrBox, {
+          text: url,
+          width: 180,
+          height: 180,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      });
+      peer.on('connection', conn => {
+        conn.on('open', async () => {
+          const buf = await file.arrayBuffer();
+          conn.send({ name: file.name, type: file.type, data: buf });
+          out.innerHTML += `<div style="margin-top:8px;color:#38bdf8;">Sent "${file.name}" to connected device.</div>`;
+        });
+      });
+    }
+
+    function copyShareUrl() {
+      const input = document.getElementById('shareUrlInput');
+      if (!input) return;
+      navigator.clipboard.writeText(input.value);
+    }
+
+    const room = new URLSearchParams(location.search).get('room');
+    if (room) {
+      document.querySelector('[data-tab="share"]').click();
+      const out = document.getElementById('shareOut');
+      out.textContent = 'Connecting to sender...';
+      peer = new Peer();
+      peer.on('open', () => {
+        const conn = peer.connect(room);
+        conn.on('data', ({ name, type, data }) => {
+          const blob = new Blob([data], { type: type || 'application/octet-stream' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = name;
+          a.textContent = `Download ${name}`;
+          out.innerHTML = '';
+          out.appendChild(a);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
